@@ -4,8 +4,9 @@ local config = wezterm.config_builder()
 config.font_size = 16
 config.font = wezterm.font("FiraCode Nerd Font")
 config.automatically_reload_config = true
-config.enable_tab_bar = false
--- config.window_decorations = "RESIZE"
+config.enable_tab_bar = true
+-- Traffic-light buttons live in the tab bar (one combined title/tab row)
+config.window_decorations = "INTEGRATED_BUTTONS|RESIZE"
 config.adjust_window_size_when_changing_font_size = false
 config.harfbuzz_features = { "calt=0" }
 config.max_fps = 120
@@ -47,5 +48,23 @@ config.color_scheme = "nord"
 -- 	cursor_fg = "#1a1a1e",
 -- 	cursor_border = "#9B96B5",
 -- }
+
+-- Nord-colored title/tab bar
+config.window_frame = {
+	font = wezterm.font("FiraCode Nerd Font", { weight = "Bold" }),
+	font_size = 13,
+	active_titlebar_bg = "#2E3440", -- nord0
+	inactive_titlebar_bg = "#2E3440", -- nord0
+}
+config.colors = {
+	tab_bar = {
+		inactive_tab_edge = "#3B4252", -- nord1
+		active_tab = { bg_color = "#4C566A", fg_color = "#ECEFF4" }, -- nord3 / nord6
+		inactive_tab = { bg_color = "#3B4252", fg_color = "#D8DEE9" }, -- nord1 / nord4
+		inactive_tab_hover = { bg_color = "#434C5E", fg_color = "#ECEFF4" }, -- nord2 / nord6
+		new_tab = { bg_color = "#2E3440", fg_color = "#D8DEE9" }, -- nord0 / nord4
+		new_tab_hover = { bg_color = "#434C5E", fg_color = "#ECEFF4" }, -- nord2 / nord6
+	},
+}
 
 return config
