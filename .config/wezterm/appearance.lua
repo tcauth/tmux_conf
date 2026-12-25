@@ -57,38 +57,4 @@ return function(config, wezterm)
 			new_tab_hover = { bg_color = "#434C5E", fg_color = "#ECEFF4" }, -- nord2 / nord6
 		},
 	}
-
-	-- Wezbox windows: the integrated title bar hides the window title ("WezBox [Name]"),
-	-- so show the profile name as a colored badge at the left of the tab bar instead.
-	-- Each Wezbox window runs with --config-file .../Wezbox/profiles/<Name>/..., which is
-	-- how the name is found; plain local WezTerm windows get no badge.
-	local profile = wezterm.config_file and wezterm.config_file:match("/Wezbox/profiles/([^/]+)/")
-	if profile then
-		local accents = { Jarvis = "#88C0D0", Vishanti = "#D08770" } -- nord8 cyan / nord12 orange
-		local palette = { "#88C0D0", "#A3BE8C", "#EBCB8B", "#D08770", "#B48EAD" }
-		local accent = accents[profile]
-		if not accent then
-			local sum = 0
-			for i = 1, #profile do
-				sum = sum + profile:byte(i)
-			end
-			accent = palette[sum % #palette + 1]
-		end
-		local badge = wezterm.format({
-			-- The left status starts under the integrated macOS buttons; this blank run in the
-			-- bar color clears them (6 spaces at the 13pt window_frame font; adjust with it).
-			{ Background = { Color = "#2E3440" } }, -- nord0, same as the title bar
-			{ Text = string.rep(" ", 6) },
-			{ Background = { Color = accent } },
-			{ Foreground = { Color = "#2E3440" } }, -- nord0
-			{ Attribute = { Intensity = "Bold" } },
-			{ Text = " " .. profile .. " " },
-			{ Background = { Color = "#2E3440" } },
-			{ Text = " " },
-		})
-		-- Wezbox uses the right status for connection warnings; the left status is free.
-		wezterm.on("update-status", function(window)
-			window:set_left_status(badge)
-		end)
-	end
 end
